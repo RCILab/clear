@@ -93,14 +93,15 @@
   <section class="section pt-0">
     <div class="container is-max-desktop">
       <div class="columns is-multiline is-centered teaser-demos">
-        <div class="column is-3"><img src="static/images/clear_n20_free_seed0_goal_points.gif" alt="Animated CLEAR execution in Free"></div>
-        <div class="column is-3"><img src="static/images/clear_n20_swap_seed0_goal_points.gif" alt="Animated CLEAR execution in Swap"></div>
-        <div class="column is-3"><img src="static/images/clear_n20_circ15_seed0_goal_points.gif" alt="Animated CLEAR execution in Circ15"></div>
-        <div class="column is-3"><img src="static/images/clear_n20_rect15_seed0_goal_points.gif" alt="Animated CLEAR execution in Rect15"></div>
+        <div class="column is-3"><img src="static/images/clear_n20_free_seed0_v2.gif" alt="Animated CLEAR execution in Free"></div>
+        <div class="column is-3"><img src="static/images/clear_n20_swap_seed0_v2.gif" alt="Animated CLEAR execution in Swap"></div>
+        <div class="column is-3"><img src="static/images/clear_n20_circ15_seed0_v2.gif" alt="Animated CLEAR execution in Circ15"></div>
+        <div class="column is-3"><img src="static/images/clear_n20_rect15_seed0_v2.gif" alt="Animated CLEAR execution in Rect15"></div>
       </div>
       <p class="has-text-centered is-size-6 has-text-grey">
-        Executions of the reactive controller CLEAR at N&thinsp;=&thinsp;20: Free, Swap, Circ15, and Rect15.
-        Every trajectory satisfies the common physical-clearance audit.
+        Executions of the reactive controller CLEAR at N&thinsp;=&thinsp;20, at five times real speed: Free, Swap,
+        Circ15, and Rect15. Robots that travel east are blue and robots that travel west are orange; a robot
+        turns pale when it has arrived. Every trajectory satisfies the common physical-clearance audit.
       </p>
     </div>
   </section>
@@ -164,7 +165,7 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered">Lanes and one-way streets from the metric</h2>
       <figure style="margin: 0;">
-        <img src="static/images/handedness_trajectories.gif" style="display: block; width: 100%;"
+        <img src="static/images/handedness_trajectories.gif?v=3" style="display: block; width: 100%;"
              alt="Animation of 40 robots in a single-lane warehouse under symmetric guidance and under the one-form">
         <figcaption class="is-size-6 has-text-grey has-text-centered mt-3">
           One mission in a warehouse with single-lane aisles (N&thinsp;=&thinsp;40) under symmetric guidance and
@@ -182,7 +183,7 @@
       <h2 class="title is-3 has-text-centered">Passage from active constraints</h2>
       <div class="columns is-centered active-constraint-demos">
         <div class="column is-6">
-          <img src="static/images/clear_reciprocal_qp_closeup_goal_points.gif" alt="Animated reciprocal circulation vs symmetric stall">
+          <img src="static/images/clear_reciprocal_qp_closeup_v2.gif" alt="Animated reciprocal circulation vs symmetric stall">
           <p class="is-size-6 has-text-grey has-text-centered">
             Same Rect15 instance: CLEAR&rsquo;s reciprocal circulation (left) bends the active-contact
             encounter into a coherent passage, while a plain CBF-QP safety filter (right)
@@ -190,11 +191,11 @@
           </p>
         </div>
         <div class="column is-6">
-          <img src="static/images/clear_component_closeup_goal_points.gif" alt="Animated robot-colored rigid component comparison">
+          <img src="static/images/clear_component_closeup_v2.gif" alt="Animated robot-colored rigid component comparison">
           <p class="is-size-6 has-text-grey has-text-centered">
             Same Rect15 instance: rigid component translation (left) carries a wall-bridged
             group through the local boundary passage; without it (right) the group stays
-            clustered until timeout. Blue, orange, and green track the same robots in both panels.
+            clustered until timeout. Blue, orange, and green mark the same three robots in all panels.
           </p>
         </div>
       </div>
@@ -274,7 +275,7 @@
         <div class="column is-6">
           <figure>
             <img
-              src="static/images/clear_doorway_n16_seed0_goal_points.gif"
+              src="static/images/clear_doorway_n16_seed0_v2.gif"
               alt="Animated CLEAR execution through a doorway with 16 robots">
             <figcaption class="is-size-6 has-text-grey has-text-centered">
               Doorway, N&thinsp;=&thinsp;16: 20/20 audited completions and normalized flow 1.006.
@@ -284,7 +285,7 @@
         <div class="column is-6">
           <figure>
             <img
-              src="static/images/clear_intersection_n16_seed0_goal_points.gif"
+              src="static/images/clear_intersection_n16_seed0_v2.gif"
               alt="Animated CLEAR execution through a four-way intersection with 16 robots">
             <figcaption class="is-size-6 has-text-grey has-text-centered">
               Four-way Intersection, N&thinsp;=&thinsp;16: 20/20 audited completions and normalized flow 0.918.
