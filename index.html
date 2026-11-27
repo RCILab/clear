@@ -5,23 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- =============================================================
-       CLEAR anonymous project page
+       Anonymous project page: handedness one-form + CLEAR
        Target venue: IEEE Transactions on Robotics (T-RO), in preparation.
        Keep author/institution information removed for anonymous review.
        TODO before announcement:
        - static/pdfs/clear_paper.pdf   (final submitted PDF)
        - hardware video clips + hardware section (after the 40-trial batch)
        - final abstract sentence on hardware results
+       - animations of the guidance layer (lanes, one-way aisles)
        - de-anonymize author block after acceptance
        ============================================================= -->
 
-  <meta name="title" content="CLEAR: Certified Constraint-Compatible Motion for Multi-Robot Passage">
-  <meta name="description" content="CLEAR constructs multi-robot passage directions from active safety constraints: reciprocal circulation, boundary following, and rigid component translation composed in a common tangent cone with certified deadlock exclusion.">
-  <meta name="keywords" content="multi-robot navigation, collision avoidance, control barrier functions, deadlock resolution, passage, tangent cone">
+  <meta name="title" content="Handedness as Geometry: A Randers Metric and Reciprocal Circulation for Safe Multi-Robot Passage">
+  <meta name="description" content="A handedness one-form generated from the obstacle geometry defines a Randers metric whose shortest paths form lanes and one-way streets; the reactive controller CLEAR follows the same sign rule with reciprocal circulation, boundary circulation, and rigid component translation under a bounded-input safety filter.">
+  <meta name="keywords" content="multi-robot navigation, collision avoidance, control barrier functions, deadlock, Finsler geometry, Randers metric, traffic rules, passage">
   <meta name="author" content="Anonymous Authors">
   <meta name="robots" content="index, follow">
 
-  <title>CLEAR: Certified Constraint-Compatible Motion for Multi-Robot Passage | Project Page</title>
+  <title>Handedness as Geometry: A Randers Metric and Reciprocal Circulation for Safe Multi-Robot Passage | Project Page</title>
 
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link rel="stylesheet" href="static/css/bulma.min.css">
@@ -42,7 +43,7 @@
         <div class="columns is-centered">
           <div class="column has-text-centered">
             <h1 class="title publication-title" style="font-size: clamp(1.45rem, 2.75vw, 2.45rem); line-height: 1.18; letter-spacing: -0.02em;">
-              CLEAR: Certified Constraint-Compatible Motion<br>for Multi-Robot Passage
+              Handedness as Geometry:<br>A Randers Metric and Reciprocal Circulation<br>for Safe Multi-Robot Passage
             </h1>
 
             <div class="is-size-5 publication-authors">
@@ -97,7 +98,7 @@
         <div class="column is-3"><img src="static/images/clear_n20_rect15_seed0_goal_points.gif" alt="Animated CLEAR execution in Rect15"></div>
       </div>
       <p class="has-text-centered is-size-6 has-text-grey">
-        CLEAR executions at N&thinsp;=&thinsp;20: Free, Swap, Circ15, and Rect15.
+        Executions of the reactive controller CLEAR at N&thinsp;=&thinsp;20: Free, Swap, Circ15, and Rect15.
         Every trajectory satisfies the common physical-clearance audit.
       </p>
     </div>
@@ -111,26 +112,29 @@
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
             <p>
-              Safety in multi-robot collision avoidance does not imply passage: in symmetric
-              encounters and congested corridors, a safety filter can remove goal-directed
-              motion, leaving separated robots statically deadlocked. We present CLEAR, a
-              hybrid reactive controller that restores progress from active-constraint
-              geometry. CLEAR composes reciprocal and boundary circulation with rigid
-              component translation in a common tangent cone. An event-held token preserves
-              component direction, while a bounded-input CBF projection enforces
-              continuous-planar safety constraints. We establish continuous-planar forward
-              safety, a state-wise certificate excluding static deadlock after projection,
-              and finite-time exit from straight two-sided bridge cells. A sampled
-              native-input projection realizes CLEAR on bounded-yaw unicycles, with physical
-              clearance audited by exact held-input integration. Across 320 simulations with
-              up to 80 robots, CLEAR preserves audited clearance and sampled-command
-              feasibility in every run, completes 310 missions (96.9%), and matches or
-              exceeds every comparator in mission completion for every task&ndash;size
-              combination. It completes all 80 bottleneck missions with the highest
-              throughput, while the 80-robot component-parallel critical path remains within
-              the common 30&thinsp;ms control period.
+              Safety in multi-robot collision avoidance does not imply passage: a safety
+              filter can remove goal-directed motion and leave a team at rest. We encode the
+              traffic rule that prevents such jams as a geometric object. A handedness
+              one-form, generated from the obstacle geometry with one label per face, defines
+              a Randers metric whose shortest paths form opposing lanes in passages that admit
+              two and one-way streets in passages that admit one. The reciprocal circulation
+              of the reactive controller CLEAR follows the same sign rule on the robots
+              themselves; CLEAR adds boundary circulation and rigid translation of jammed
+              components before a bounded-input barrier projection. For the planar model
+              under a jointly solved filter we prove a momentum balance: the filter exchanges
+              velocity commands between robots and removes them only at static features.
+              Hence a jam in a straight passage holds opposing commands, no reciprocal term
+              dissolves it where one lane fits, through traffic in a one-way passage is never
+              at rest, and two robots on opposite faces pass at a speed given in closed form.
+              Safety holds for every nominal command, in continuous time and at every Euler
+              node of the bounded-unicycle realization. With up to 80 simulated unicycles
+              under symmetric guidance, CLEAR completes 310 of 320 benchmark missions with
+              every clearance kept. On unseen seeds, the one-form raises the flow of
+              bidirectional passages by 8.3%, cuts the through-traffic jams of the plain
+              filter in single-lane aisles from 65 to 6, and raises the completion of CLEAR
+              from 84 to 113 of 240 missions in warehouses with goals inside such aisles,
+              where the remaining jams hold a robot whose goal lies in the aisle.
               <!-- TODO: append the final hardware sentence when the 40-trial batch lands. -->
-              Active-constraint geometry thus generates passage, not merely safety.
             </p>
           </div>
         </div>
@@ -138,7 +142,39 @@
     </div>
   </section>
 
-  <!-- ===================== Mechanism ===================== -->
+  <!-- ===================== Guidance layer ===================== -->
+  <section class="section pt-0">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Handedness as a geometric object</h2>
+      <figure style="margin: 0;">
+        <img src="static/images/handedness_oneform.png" style="display: block; width: 100%;"
+             alt="The handedness one-form on three warehouse layouts: two lanes in wide aisles, alternating one-way streets in narrow aisles, and both in a mixed layout">
+        <figcaption class="is-size-6 has-text-grey has-text-centered mt-3">
+          One label per obstacle face generates the handedness one-form. Aisles of 1.6&thinsp;m carry two
+          opposing lanes with right-hand traffic, aisles of 1.0&thinsp;m become alternating one-way streets,
+          and a mixed layout receives both from the same rule. The labels follow from the passage widths
+          that the robot and its safety filter admit; no lane is drawn by hand.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Lanes and one-way streets from the metric</h2>
+      <figure style="margin: 0;">
+        <img src="static/images/handedness_trajectories.png" style="display: block; width: 100%;"
+             alt="Trajectories of 40 robots in a single-lane warehouse under symmetric guidance and under the one-form">
+        <figcaption class="is-size-6 has-text-grey has-text-centered mt-3">
+          One mission in a warehouse with single-lane aisles (N&thinsp;=&thinsp;40) under symmetric guidance and
+          under the one-form with automatic labels. Segments inside the aisles are coloured by direction of
+          travel: under the one-form the interior aisles carry one direction each and alternate.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== Reactive layer ===================== -->
   <section class="section pt-0">
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered">Passage from active constraints</h2>
@@ -163,18 +199,67 @@
     </div>
   </section>
 
+  <!-- ===================== Mechanisms ===================== -->
+  <section class="section pt-0">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">What the passage width decides</h2>
+      <div class="columns is-centered is-vcentered">
+        <div class="column is-5">
+          <img src="static/images/handedness_passage_width.png" style="display: block; width: 100%;"
+               alt="Passing speed, completed missions and added time-to-goal against the aisle width">
+        </div>
+        <div class="column is-7">
+          <div class="content">
+            <p>
+              The safety filter exchanges velocity commands between robots and removes them only at
+              static features, so a jam inside a passage holds opposing commands and no reciprocal
+              term changes their sum.
+            </p>
+            <ul>
+              <li><b>Two lanes.</b> Two robots on opposite faces pass at a speed given in closed form.
+                Two unicycles in the full simulator reproduce it within 2.3%: they rest below
+                1.08&thinsp;m, are slowed up to 1.18&thinsp;m, and pass at full speed beyond (top panel).</li>
+              <li><b>One lane.</b> No safe controller can exchange the robots. Either the route prevents the
+                opposing entry, which the one-way labelling does, or a term that is not reciprocal backs
+                one side out, which the component translation of CLEAR does.</li>
+              <li><b>In a warehouse.</b> Completion is lost between aisle widths of 1.0&thinsp;m and
+                1.1&thinsp;m, the two tested widths that bracket the single-lane threshold (middle panel).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== Results ===================== -->
   <section class="section pt-0">
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered">Results at a glance</h2>
       <div class="content">
+        <p><b>Reactive layer (symmetric guidance).</b></p>
         <ul>
-          <li><b>310 / 320</b> audited mission completions (96.9%) across Free, Swap, Circ15, and Rect15 with 20&ndash;80 robots &mdash; best or tied in every task&ndash;size cell against MGR, ORCA, NH-ORCA, and GCBF+ on identical instances.</li>
+          <li><b>310 / 320</b> audited mission completions (96.9%) across Free, Swap, Circ15, and Rect15 with 20&ndash;80 robots &mdash; best or tied in every task&ndash;size cell against MGR, ORCA, ORCA-DD, and GCBF+ on identical instances.</li>
           <li><b>Zero</b> physical-clearance or sampled-command-feasibility failures over all 320 missions, including the ten liveness timeouts.</li>
           <li><b>80 / 80</b> Doorway and Intersection missions with the highest normalized flow in every cell.</li>
-          <li>Nested internal ladder: safety filter alone <b>263</b> &rarr; + circulation <b>301</b> &rarr; + rigid component translation <b>310</b>, at a compute overhead of <b>4.8%</b> over the bare filter.</li>
-          <li>Component-parallel critical path &le; <b>22.8 ms</b> worst-seed p95 at N&thinsp;=&thinsp;80, inside the common 30 ms control period.</li>
+          <li>Nested internal ladder: jointly solved safety filter alone <b>263</b> &rarr; + circulation <b>301</b> &rarr; + rigid component translation <b>310</b>.</li>
+          <li>Worst-seed p95 update latency of <b>15.7 ms</b> at N&thinsp;=&thinsp;80, inside the common 30 ms control period.</li>
         </ul>
+        <p><b>Guidance layer (seeds unseen during design).</b></p>
+        <ul>
+          <li>Bidirectional passages: all <b>480 / 480</b> missions under either guidance, with mean flow raised by <b>8.3%</b> under the one-form; the gain repeats on a second set of unseen seeds.</li>
+          <li>Warehouses with goals inside single-lane aisles: <b>84 &rarr; 113</b> of 240 missions; mixed aisle widths: <b>139 &rarr; 168</b> of 240.</li>
+          <li>Reversing the hand of the static labels alone lowers the flow of CLEAR below that of symmetric guidance (0.780 matched, 0.721 symmetric, 0.613 reversed): the two layers must share one hand.</li>
+        </ul>
+        <p><b>Through traffic in single-lane aisles (90 missions without goals inside aisles).</b></p>
+        <ul>
+          <li>Plain safety filter: <b>22</b> under symmetric guidance, <b>68</b> under one-way labels.</li>
+          <li>CLEAR without component translation: <b>44</b> under symmetric guidance, <b>90</b> under one-way labels.</li>
+          <li>CLEAR: <b>89</b> under every guidance; one-way labels shorten its time-to-goal by 0.4&thinsp;s.</li>
+        </ul>
+        <p class="is-size-6 has-text-grey">
+          The missions that remain unfinished in warehouses hold a robot whose goal lies inside a single-lane
+          aisle, where arrival order matters and an orientation of the aisle does not supply it.
+        </p>
       </div>
     </div>
   </section>
@@ -230,8 +315,8 @@
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <h2 class="title">BibTeX</h2>
-      <pre><code>@article{anonymous2026clear,
-  title   = {CLEAR: Certified Constraint-Compatible Motion for Multi-Robot Passage},
+      <pre><code>@article{anonymous2026handedness,
+  title   = {Handedness as Geometry: A Randers Metric and Reciprocal Circulation for Safe Multi-Robot Passage},
   author  = {Anonymous Authors},
   journal = {IEEE Transactions on Robotics},
   note    = {Submitted},
